@@ -1,0 +1,41 @@
+<div class="dialog-container">
+  <h2>Agregar Nuevo PC</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="fill">
+      <mat-label>Nombre del equipo</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Cantidad (pcs)</mat-label>
+      <input matInput type="number" formControlName="pcs" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Estado de mantenimiento</mat-label>
+      <mat-select formControlName="maintenanceState">
+        <mat-option value="normal">Normal</mat-option>
+        <mat-option value="requerido">Requerido</mat-option>
+        <mat-option value="critico">Crítico</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Último mantenimiento</mat-label>
+      <input matInput type="date" formControlName="lastMaintenance" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Próximo mantenimiento</mat-label>
+      <input matInput type="date" formControlName="nextMaintenanceApprox" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Técnico a cargo</mat-label>
+      <input matInput formControlName="technician" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">Agregar PC</button>
+  </form>
+</div>

@@ -1,0 +1,38 @@
+<div class="dialog-container">
+  <h2>Registrar Mantenimiento</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="fill">
+      <mat-label>Nombre del equipo</mat-label>
+      <input matInput formControlName="equipmentName" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha de mantenimiento</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="maintenanceDate" />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Realizado por</mat-label>
+      <input matInput formControlName="performedBy" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Estado del equipo</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="normal">Normal</mat-option>
+        <mat-option value="requerido">Requerido</mat-option>
+        <mat-option value="critico">Crítico</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Notas adicionales</mat-label>
+      <textarea matInput formControlName="notes"></textarea>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">Registrar Mantenimiento</button>
+  </form>
+</div>
